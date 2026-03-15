@@ -1,5 +1,7 @@
 package org.example;
 
+import tools.jackson.databind.annotation.JsonDeserialize;
+
 import java.util.List;
 
 public class Mission {
@@ -9,9 +11,21 @@ public class Mission {
     String outcome;
     int damageCost;
 
-//    List<String> curse;
-//    List<String> sorcerers;
-//    List<String> techniques;
+    public void setCurse(Curse curse) {
+        this.curse = curse;
+    }
+
+    public void setSorcerers(List<Sorcerer> sorcerers) {
+        this.sorcerers = sorcerers;
+    }
+
+    public void setTechniques(List<Technique> techniques) {
+        this.techniques = techniques;
+    }
+
+    Curse curse;
+    List<Sorcerer> sorcerers;
+    List<Technique> techniques;
 
     public String getLocation() {
         return location;
@@ -53,29 +67,6 @@ public class Mission {
         this.damageCost = damageCost;
     }
 
-//    public List<String> getCurse() {
-//        return curse;
-//    }
-//
-//    public void setCurse(List<String> curse) {
-//        this.curse = curse;
-//    }
-//
-//    public List<String> getSorcerers() {
-//        return sorcerers;
-//    }
-//
-//    public void setSorcerers(List<String> sorcerers) {
-//        this.sorcerers = sorcerers;
-//    }
-//
-//    public List<String> getTechniques() {
-//        return techniques;
-//    }
-//
-//    public void setTechniques(List<String> techniques) {
-//        this.techniques = techniques;
-//    }
 
     @Override
     public String toString() {
@@ -85,9 +76,9 @@ public class Mission {
                 ", location='" + location + '\'' +
                 ", outcome='" + outcome + '\'' +
                 ", damageCost=" + damageCost +
-//                ", curse=" + curse +
-//                ", sorcerers=" + sorcerers +
-//                ", techniques=" + techniques +
+                ", curse=" + curse +
+                ", sorcerers=" + sorcerers +
+                ", techniques=" + techniques +
                 '}';
     }
 }
