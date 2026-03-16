@@ -12,10 +12,9 @@ public class JSONParser extends Parser{
         Mission value = mapper.readValue(new File("src/main/resources/Mission A.json"), Mission.class);
 
         System.out.println(value);
-
         System.out.println(value.damageCost);
 
-        return null;
+        return value;
     }
 
 }

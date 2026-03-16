@@ -6,9 +6,9 @@ public class Curse {
 
     @Override
     public String toString() {
-        return "Curse{" +
-                "name='" + name + '\'' +
-                ", threatLevel=" + threatLevel +
-                '}';
+        return "Curse\n-----------------------------------------------\n"+
+                "name: " + name +
+                "\nthreatLevel: " + threatLevel +
+                "\n-----------------------------------------------";
     }
 }
