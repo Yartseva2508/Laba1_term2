@@ -1,7 +1,5 @@
 package org.example;
 
-import tools.jackson.dataformat.xml.annotation.JacksonXmlProperty;
-
 import java.util.List;
 
 public class Mission {
@@ -10,19 +8,18 @@ public class Mission {
     String location;
     String outcome;
     int damageCost;
-
     String comment;
 
     Curse curse;
     List<Sorcerer> sorcerers;
     List<Technique> techniques;
 
-    public void setCommentary(String comment)
+    public void setComment(String comment)
     {
         this.comment = comment;
     }
 
-    public String getCommentary ()
+    public String getComment ()
     {
         return comment;
     }
