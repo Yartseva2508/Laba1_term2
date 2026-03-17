@@ -66,7 +66,7 @@ public class Mission {
     @Override
     public String toString() {
         return "\nMission REPORT" +
-                "\n===============================================" +
+                "\n\n===============================================" +
                 "\nID of the mission: " + missionId +
                 "\nDate: " + date +
                 "\nLocation: " + location +
@@ -76,6 +76,6 @@ public class Mission {
                 "\n\n" + sorcerers.toString().replace("[", "").replace(",","").replace("]","") +
                 "\n\n" + techniques.toString().replace("[", "").replace(",","").replace("]","") +
                 (comment != null ? "\n" + comment : "") +
-                "\n===============================================";
+                "\n\n===============================================";
     }
 }

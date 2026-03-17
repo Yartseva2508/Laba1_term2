@@ -16,6 +16,7 @@ public class TXTParser extends Parser{
         String location = "";
         String outcome = "";
         int damageCost = 0;
+        String comment = null;
 
         while (!currentString.isBlank())
         {
@@ -82,6 +83,11 @@ public class TXTParser extends Parser{
             techniques.add(technique);
         }
 
+        if (currentString != null)
+        {
+            comment = currentString.substring(currentString.indexOf(":")+2);
+        }
+
         Mission value = new Mission();
 
         value.missionId = missionId;
@@ -92,6 +98,7 @@ public class TXTParser extends Parser{
         value.curse = curse;
         value.sorcerers = sorcerers;
         value.techniques = techniques;
+        value.comment = comment;
 
         return value;
     }
