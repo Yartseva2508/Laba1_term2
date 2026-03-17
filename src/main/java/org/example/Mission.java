@@ -1,17 +1,31 @@
 package org.example;
 
+import tools.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+
 import java.util.List;
 
 public class Mission {
     String missionId;
-    String date; //TODO CHANGE TO JAVA.DATA
+    String date;
     String location;
     String outcome;
     int damageCost;
 
+    String comment;
+
     Curse curse;
     List<Sorcerer> sorcerers;
     List<Technique> techniques;
+
+    public void setCommentary(String comment)
+    {
+        this.comment = comment;
+    }
+
+    public String getCommentary ()
+    {
+        return comment;
+    }
 
     public void setCurse(Curse curse) {
         this.curse = curse;
@@ -64,6 +78,7 @@ public class Mission {
                 "\n\n" + curse +
                 "\n\n" + sorcerers.toString().replace("[", "").replace(",","").replace("]","") +
                 "\n\n" + techniques.toString().replace("[", "").replace(",","").replace("]","") +
+                (comment != null ? "\n" + comment : "") +
                 "\n===============================================";
     }
 }
