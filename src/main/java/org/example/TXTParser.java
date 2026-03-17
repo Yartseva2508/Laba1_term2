@@ -21,58 +21,66 @@ public class TXTParser extends Parser{
         {
             int separator = currentString.indexOf(':')+2;
 
-            switch (currentString.substring(0, currentString.indexOf(':')))
+            switch (currentString.substring(0, currentString.indexOf(':'))) //можно было построчно просто обрабатывать, без кейса
             {
                 case "missionId":
                     missionId = currentString.substring(separator);
-                    System.out.println(missionId);
                     break;
                 case "date":
                     date = currentString.substring(separator);
-                    System.out.println(date);
                     break;
                 case "location":
                     location = currentString.substring(separator);
-                    System.out.println(location);
                     break;
                 case "outcome":
                     outcome = currentString.substring(separator);
-                    System.out.println(outcome);
                     break;
                 case "damageCost":
                     damageCost = Integer.parseInt(currentString.substring(separator));
-                    System.out.println(damageCost);
                     break;
             }
             currentString = BR.readLine();
         }
 
         Curse curse = new Curse();
-        curse.name = BR.readLine().substring(12);
-        curse.threatLevel = BR.readLine().substring(19);
-        currentString = BR.readLine();
 
-        System.out.println(curse);
+        currentString = BR.readLine();
+        curse.name = currentString.substring(currentString.indexOf(':')+2);
+
+        currentString = BR.readLine();
+        curse.threatLevel = currentString.substring(currentString.indexOf(':')+2);
+
+        currentString = BR.readLine();
+        currentString = BR.readLine();
 
         ArrayList<Sorcerer> sorcerers = new ArrayList<>();
 
-        System.out.println("ОТСЕЧКА");
-
-        while (currentString.startsWith("sorcerer") || sorcerers.isEmpty())
+        while (currentString.startsWith("sorcerer"))
         {
             Sorcerer sorcerer = new Sorcerer();
-            currentString = BR.readLine();
             sorcerer.name = currentString.substring(currentString.indexOf(':')+2);
             currentString = BR.readLine();
             sorcerer.rank = currentString.substring(currentString.indexOf(':')+2);
             currentString = BR.readLine();
+            currentString = BR.readLine();
             sorcerers.add(sorcerer);
-            System.out.println(currentString);
         }
 
-        System.out.println(sorcerers);
-
         ArrayList<Technique> techniques = new ArrayList<>();
+        while (currentString != null && currentString.startsWith("technique"))
+        {
+            Technique technique = new Technique();
+            technique.name = currentString.substring(currentString.indexOf(':')+2);
+            currentString = BR.readLine();
+            technique.type = currentString.substring(currentString.indexOf(':')+2);
+            currentString = BR.readLine();
+            technique.owner = currentString.substring(currentString.indexOf(':')+2);
+            currentString = BR.readLine();
+            technique.damage = Integer.parseInt(currentString.substring(currentString.indexOf(':')+2));
+            currentString = BR.readLine();
+            currentString = BR.readLine();
+            techniques.add(technique);
+        }
 
         Mission value = new Mission();
 
