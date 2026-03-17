@@ -62,8 +62,8 @@ public class Mission {
                 "\nOutcome: " + outcome +
                 "\nDamageCost: " + damageCost +
                 "\n\n" + curse +
-                "\n\nSorcerers: " + sorcerers +
-                "\nTechniques: " + techniques +
+                "\n\n" + sorcerers.toString().replace("[", "").replace(",","").replace("]","") +
+                "\n\n" + techniques.toString().replace("[", "").replace(",","").replace("]","") +
                 "\n";
     }
 }

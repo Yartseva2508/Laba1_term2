@@ -9,11 +9,11 @@ public class Technique {
     // Technique.java
     @Override
     public String toString() {
-        return "Technique{" +
-                "name='" + name + '\'' +
-                ", type=" + type +
-                ", owner='" + owner + '\'' +
-                ", damage=" + damage +
-                '}';
+        return "\n-------- Technique --------\n" +
+                "Name   : " + name + "\n" +
+                "Type   : " + type + "\n" +
+                "Owner  : " + owner + "\n" +
+                "Damage : " + damage + "\n" +
+                "---------------------------";
     }
 }

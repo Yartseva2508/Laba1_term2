@@ -7,9 +7,9 @@ public class Sorcerer {
     // Sorcerer.java
     @Override
     public String toString() {
-        return "Sorcerer{" +
-                "name='" + name + '\'' +
-                ", rank=" + rank +
-                '}';
+        return "\n-------- Sorcerer --------\n" +
+                "Name : " + name +
+                "\nRank : " + rank +
+                "\n--------------------------";
     }
 }
