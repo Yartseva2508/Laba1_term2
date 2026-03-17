@@ -64,6 +64,6 @@ public class Mission {
                 "\n\n" + curse +
                 "\n\n" + sorcerers.toString().replace("[", "").replace(",","").replace("]","") +
                 "\n\n" + techniques.toString().replace("[", "").replace(",","").replace("]","") +
-                "\n";
+                "\n===============================================";
     }
 }
