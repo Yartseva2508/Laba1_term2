@@ -58,9 +58,7 @@ public class Mission {
     public int getDamageCost() {
         return damageCost;
     }
-    public void setDamageCost(int damageCost) {
-        this.damageCost = damageCost;
-    }
+    public void setDamageCost(int damageCost) { this.damageCost = damageCost; }
 
 
     @Override
