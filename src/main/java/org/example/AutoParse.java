@@ -8,26 +8,24 @@ import java.io.File;
 public class AutoParse {
     public static Mission RunParse(File file)
     {
-        try //пробуем хмл
+        try
         {
-            return new XMLParser().parse(file); //любой ретурн завершает выполнение метода
+            return new XMLParser().parse(file);
         }
-        catch (StreamReadException _) //не пошло (нашли файл, но не смогли считать)
+        catch (StreamReadException _)
         {
-            try //пробуем жсон
+            try 
             {
                 return new JSONParser().parse(file);
             }
-            catch (StreamReadException _) //не пошло (нашли файл, но не смогли считать)
+            catch (StreamReadException _)
             {
-                try //пробуем тхт
+                try 
                 {
-                    return new TXTParser().parse(file); //Buffered reader из TXTParser обязывает отловить IOException (файл не найден)
-                    //обрабатываем его общим исключением. Поскольку сначала пробуем парсить XML, если файла нет, попадаем в JacksonIOException
-                    //который отлавливаем на 41 строке
+                    return new TXTParser().parse(file); 
                 }
 
-                catch (Exception _) { //не пошло (нашли файл, но не смогли считать)
+                catch (Exception _) {
                     System.out.println("Вы предоставили битый файл!");
                     System.exit(200);
                 }
